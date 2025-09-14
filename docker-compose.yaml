@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  db:
+    image: "mongodb/mongodb-community-server:latest"
+    environment:
+      - "MONGO_INITDB_ROOT_USERNAME=mongouser"
+      - "MONGO_INITDB_ROOT_PASSWORD=mongopass"
+    volumes:
+      - mongodb:/data/db
+
+  server:
+    build:
+      context: mern-stack-example/mern/server
+      dockerfile: Dockerfile
+    depends_on:
+      - db
+    ports:
+      - 5050:5050
+
+  client:
+    build:
+      context: mern-stack-example/mern/client
+      dockerfile: Dockerfile
+    depends_on:
+      - server
+    ports:
+      # host:container
+      - 4117:3117
+
+volumes:
+  mongodb:
+
